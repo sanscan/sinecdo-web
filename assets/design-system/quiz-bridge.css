@@ -1,5 +1,6 @@
 @import url('/assets/design-system/tokens.css?v=20261127-1');
 @import url('/assets/design-system/components.css?v=20261127-1');
+@import url('/assets/design-system/motion.css?v=20261201-1');
 
 /*
  * Quiz compatibility bridge; load AFTER quest.css and BEFORE capture.css.

@@ -146,6 +146,77 @@ async function keyboardFocus(page, locator) {
     check('Touch does not inherit sticky hover movement', await style(touchButton, 'transform') === 'none');
     await finish(touch, 'Touch');
 
+
+    // Phase 1.3: verify the actual animation (not just a declared property).
+    // Pseudo-elements expose their computed state without changing production markup.
+    const pseudo = (locator, name) => locator.evaluate((el, pseudoName) => {
+      const s = getComputedStyle(el, pseudoName);
+      return { animation: s.animationName, duration: s.animationDuration, iterations: s.animationIterationCount,
+        opacity: Number(s.opacity), pointer: s.pointerEvents, background: s.backgroundImage, position: s.backgroundPosition };
+    }, name);
+    for (const route of ['/', '/en/', '/it/', '/quest/?lang=es', '/quest/?lang=en', '/quest/?lang=it']) {
+      const f = await open(route, 1440);
+      const page = f.page, isQuiz = route.startsWith('/quest/');
+      const primary = page.locator(isQuiz ? '.q-primary' : '.hero-actions .button:not(.secondary)').first();
+      const label = route + ' motion';
+      check(label + ' shared motion sheet loaded', await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sc-motion-version').trim()) === '"1.0.0"');
+      await page.mouse.move(0, 0);
+      const idle = await pseudo(primary, '::after');
+      check(label + ' no idle sweep', idle.animation === 'none' && idle.opacity === 0);
+      await primary.hover();
+      const start = await pseudo(primary, '::after');
+      check(label + ' one finite 620ms sweep', start.animation === 'sc-specular-sweep' && start.duration === '0.62s' && start.iterations === '1' && start.pointer === 'none', JSON.stringify(start));
+      // Scrub the running CSS animation at its midpoint; capture an actual visible sweep.
+      const mid = await primary.evaluate(el => {
+        const a = el.getAnimations({subtree:true}).find(a => a.animationName === 'sc-specular-sweep');
+        if (!a) return null;
+        a.pause(); a.currentTime = 310;
+        const s = getComputedStyle(el, '::after');
+        return { opacity: Number(s.opacity), position: s.backgroundPosition };
+      });
+      check(label + ' sweep visible mid-animation', !!mid && mid.opacity > 0 && mid.position !== '100% 50%', JSON.stringify(mid));
+      if (route === '/') await primary.screenshot({ path: path.join(out, 'motion-primary-sweep.png') });
+      await primary.evaluate(el => {
+        const a = el.getAnimations({subtree:true}).find(a => a.animationName === 'sc-specular-sweep');
+        if (a) a.finish();
+      });
+      const end = await pseudo(primary, '::after');
+      check(label + ' completed sweep is transparent', end.opacity === 0 && end.iterations === '1');
+      await page.waitForTimeout(680);
+      check(label + ' no repeated animation while hovered', (await pseudo(primary, '::after')).opacity === 0);
+      await page.mouse.move(0, 0);
+      check(label + ' hover exit resets animation', (await pseudo(primary, '::after')).animation === 'none');
+      await primary.hover();
+      check(label + ' new hover starts one sweep again', (await pseudo(primary, '::after')).animation === 'sc-specular-sweep');
+      await primary.evaluate(el => el.setAttribute('aria-busy','true'));
+      check(label + ' busy excludes sweep', (await pseudo(primary, '::after')).animation === 'none');
+      await primary.evaluate(el => { el.removeAttribute('aria-busy'); el.setAttribute('aria-disabled','true'); });
+      check(label + ' disabled excludes sweep', (await pseudo(primary, '::after')).animation === 'none');
+      await primary.evaluate(el => el.removeAttribute('aria-disabled'));
+      await page.mouse.move(0,0);
+      if (!isQuiz) {
+        const secondary = page.locator('.hero-actions .button.secondary').first();
+        await secondary.hover();
+        check(label + ' secondary has no sweep', (await pseudo(secondary, '::after')).animation === 'none');
+        const marker = page.locator('.hero-copy .eyebrow').first();
+        const pulse = await pseudo(marker, '::after');
+        check(label + ' halo limited to two 1.8s pulses', pulse.animation === 'sc-signal-pulse' && pulse.duration === '1.8s' && pulse.iterations === '2' && pulse.pointer === 'none', JSON.stringify(pulse));
+        await marker.evaluate(el => el.getAnimations({subtree:true}).filter(a => a.animationName === 'sc-signal-pulse').forEach(a => a.finish()));
+        check(label + ' halo ends transparent', (await pseudo(marker, '::after')).opacity === 0);
+      }
+      await finish(f,label);
+    }
+    // Accessibility modes must suppress the decorative animation, not the controls.
+    for (const options of [{reducedMotion:'reduce'}, {isMobile:true,hasTouch:true}, {forcedColors:'active'}]) {
+      const f = await open('/', 390, options), p = f.page;
+      const button = p.locator('.hero-actions .button:not(.secondary)').first();
+      await button.hover();
+      const s = await pseudo(button, '::after');
+      check('Motion accessibility ' + JSON.stringify(options) + ' no sweep', s.animation === 'none' && s.opacity === 0, JSON.stringify(s));
+      if (options.reducedMotion || options.forcedColors) check('Motion accessibility ' + JSON.stringify(options) + ' no pulse', (await pseudo(p.locator('.hero-copy .eyebrow').first(), '::after')).animation === 'none');
+      await finish(f, 'Motion accessibility ' + JSON.stringify(options));
+    }
+
     // Opt-in primitives tested in an isolated fixture, not a new public route.
     const f = await open('/');
     await f.page.evaluate(() => {

@@ -64,3 +64,7 @@ A green CI result validates the tested checkout. It is not proof that Hostinger 
 ## Release boundary
 
 Work branch: `feat/sinecdo-web-refresh-20261126`. PR #3 remains Draft. No merge or production publication is authorized by this phase. The staging deployment target stays `public_html/site`; server rules and the public-without-password access approved by the owner are unchanged.
+
+## Phase 1.3 extension
+
+The shared motion layer is specified in [MOTION.md](MOTION.md) and implemented by motion.css after components.css. The original phase 1.2 scope and evidence above are historical; the specular sweep and bounded hero pulse are now provided by the new layer. Load it after components.css on new pages. The existing test harness includes dedicated motion assertions.
