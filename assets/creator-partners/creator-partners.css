@@ -174,3 +174,24 @@ body.cp-page{margin:0;color:var(--sc-text-primary);background:var(--sc-bg-primar
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none){.cp-in-view{animation:cp-reveal 480ms var(--sc-ease-enter) both}.cp-art.cp-in-view .cp-hud{animation:cp-signal-in 720ms var(--sc-ease-enter) both}.cp-art.cp-in-view .cp-art-dots{animation:cp-signal-in 550ms var(--sc-ease-enter) both}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cp-page *, .cp-page *::before,.cp-page *::after{animation-duration:0ms!important;transition-duration:0ms!important}}
 @media(forced-colors:active){.cp-page .cp-art-glow,.cp-page .cp-hud,.cp-page .cp-art>.cp-motif,.cp-terrain{display:none}.cp-page .cp-pill,.cp-page .cp-mini-card,.cp-page .cp-role,.cp-page .cp-cta{border:1px solid ButtonText}.cp-page :focus-visible{outline-color:Highlight}.cp-page a,.cp-page button,.cp-page .cp-art{cursor:auto!important}}
+
+/* V4 responsive correction: explicit zero-minimum tracks prevent intrinsic
+   widths (long labels, native fields and nested grids) from widening the page.
+   Do not mask overflow with overflow-x:hidden on the document. */
+.cp-section>.cp-wrap:not(.cp-faq-grid):not(.cp-application-grid),
+.cp-hero-copy,.cp-opportunity-copy,.cp-opportunity-art,.cp-role-group,
+.cp-product,.cp-product-info,.cp-closing-grid>div,.cp-faq-grid>div:first-child,
+.cp-faq,.cp-application-intro,.cp-form,.cp-form fieldset,.cp-form-selects,
+.cp-bullets,.cp-agreement-items,.cp-hero-note,.cp-page .sc-field{
+  grid-template-columns:minmax(0,1fr);
+}
+.cp-section .cp-wrap,.cp-section .cp-wrap>*,
+.cp-section :is(.cp-hero-grid,.cp-opportunity-grid,.cp-split-heading,.cp-product-grid,.cp-roles,.cp-alliance-grid,.cp-closing-grid,.cp-faq-grid,.cp-application-grid,.cp-card-grid,.cp-form-grid)>*{
+  min-width:0;
+}
+.cp-page :is(p,li,label,summary,legend,.cp-index,.cp-meta,.cp-rail>span,.cp-division>span,.cp-consent>span,.cp-brand>span){overflow-wrap:break-word;min-width:0}
+.cp-page .cp-form :is(input,select,textarea){max-width:100%;min-width:0}
+.cp-page .cp-form legend{max-width:100%}
+.cp-page .cp-rail>span:not(.cp-rule),.cp-page .cp-division>span:not(.cp-rule){max-width:100%}
+.cp-page .cp-brand img{flex-shrink:1;min-width:0}
+@media(max-width:580px){.cp-page .cp-hero-copy h1{font-size:clamp(32px,10.2vw,44px)}.cp-page h1,.cp-page h2,.cp-page h3{overflow-wrap:break-word}.cp-signals{grid-template-columns:minmax(0,1fr)}.cp-signal{grid-template-columns:minmax(0,95px) minmax(0,1fr)}}

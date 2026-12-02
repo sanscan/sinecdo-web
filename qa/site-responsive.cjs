@@ -260,7 +260,8 @@ const server = http.createServer((req, res) => {
       const dimensions = await fixture.page.evaluate(() => ({
         viewport: innerWidth,
         document: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth
+        body: document.body.scrollWidth,
+        offenders: [...document.querySelectorAll('body *')].map(n=>({tag:n.tagName,cls:typeof n.className==='string'?n.className:'SVG',rect:n.getBoundingClientRect()})).filter(n=>n.rect.right>innerWidth+1&&n.rect.width>0).slice(0,18).map(n=>({tag:n.tag,cls:n.cls,right:Math.round(n.rect.right),width:Math.round(n.rect.width)}))
       }));
       check('Creator Partners no horizontal overflow @ ' + width,
         dimensions.document <= dimensions.viewport + 1 && dimensions.body <= dimensions.viewport + 1,
