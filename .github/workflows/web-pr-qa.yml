@@ -88,6 +88,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: node qa/design-system-components.cjs
 
+      - name: Original vector assets and institutional hero QA
+        if: ${{ !cancelled() }}
+        run: node qa/design-system-visual-assets.cjs
+
       - name: Preserve browser evidence
         if: always()
         uses: actions/upload-artifact@v4

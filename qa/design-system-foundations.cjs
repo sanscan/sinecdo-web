@@ -13,6 +13,10 @@ const out = path.join(root, 'qa-output', 'foundations');
 fs.mkdirSync(out, { recursive: true });
 const baseline = 'e8eeb59a7cf5196071f1fd292fcced6470f6b48d';
 const oldTypography = execFileSync('git', ['show', baseline + ':typography.css'], { encoding: 'utf8' });
+// Later art direction has independent current-page browser QA. Preserve this
+// historical token migration comparison on the exact approved pre-art-direction markup.
+const preArtDirection = '5540d5bb7dda0397459d63f1fc7e0b9f9aab71cb';
+const foundationHomes = new Map(['/', '/en/', '/it/'].map(route => [route, execFileSync('git', ['show', preArtDirection + ':' + (route === '/' ? 'index.html' : route.slice(1) + 'index.html')], { encoding:'utf8' })]));
 const widths = [390, 720, 980, 1440];
 const routes = ['/', '/en/', '/it/', '/quest/?lang=es', '/privacy/es/', '/privacy/en/', '/privacy/it/'];
 const tests = [];
@@ -47,6 +51,7 @@ async function inspect(browser, origin, route, width, reference = false, reduce 
   await context.route('**/*', async intercepted => {
     const url = new URL(intercepted.request().url());
     if (url.origin !== origin) return intercepted.abort();
+    if (intercepted.request().resourceType() === 'document' && foundationHomes.has(url.pathname)) return intercepted.fulfill({status:200,contentType:'text/html; charset=utf-8',body:foundationHomes.get(url.pathname)});
     if (url.pathname.startsWith('/api/')) return intercepted.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"code":"not_configured"}' });
     // This suite measures the Phase 1.1 token migration, not later visual features.
     // Isolate the subsequently added motion sheet in both comparison arms.
