@@ -8,12 +8,9 @@
 
 /* The existing primary buttons keep their size, accessible name and action.
    A clipped, noninteractive overlay avoids clipping the button's focus outline. */
-html body :is(.button:not(.secondary), .q-primary, .sc-button:not(.sc-button--secondary)) {
-  position: relative;
-  isolation: isolate;
-}
+/* Keep the generated overlay absent at rest to avoid needless paint layers. */
 html body :is(.button:not(.secondary), .q-primary, .sc-button:not(.sc-button--secondary))::after {
-  content: "";
+  content: none;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -30,9 +27,16 @@ html body :is(.button:not(.secondary), .q-primary, .sc-button:not(.sc-button--se
   82% { opacity: 1; }
   100% { background-position: 0% 50%; opacity: 0; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html body :is(.button:not(.secondary), .q-primary, .sc-button:not(.sc-button--secondary)):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
+    position: relative;
+    isolation: isolate;
+  }
   html body :is(.button:not(.secondary), .q-primary, .sc-button:not(.sc-button--secondary)):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover::after {
-    animation: sc-specular-sweep var(--sc-motion-shine) var(--sc-ease-enter) 1 both;
+    content: "";
+    /* Linear traversal keeps the highlight visible across the entire CTA;
+       the separate opacity keyframes soften the entry and exit. */
+    animation: sc-specular-sweep var(--sc-motion-shine) var(--sc-ease-linear) 1 both;
   }
 }
 

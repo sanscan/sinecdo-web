@@ -48,6 +48,11 @@ async function inspect(browser, origin, route, width, reference = false, reduce 
     const url = new URL(intercepted.request().url());
     if (url.origin !== origin) return intercepted.abort();
     if (url.pathname.startsWith('/api/')) return intercepted.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"code":"not_configured"}' });
+    // This suite measures the Phase 1.1 token migration, not later visual features.
+    // Isolate the subsequently added motion sheet in both comparison arms.
+    // Full motion-enabled layout and interactions remain covered by the separate
+    // responsive and component suites; do not remove the strict pixel assertion.
+    if (url.pathname === '/assets/design-system/motion.css') return intercepted.fulfill({ status: 200, contentType: 'text/css', body: '/* isolate Phase 1.1 foundations */' });
     if (reference && url.pathname === '/typography.css') return intercepted.fulfill({ status: 200, contentType: 'text/css', body: oldTypography });
     if (reference && url.pathname === '/assets/design-system/quiz-bridge.css') return intercepted.fulfill({ status: 200, contentType: 'text/css', body: '/* pre-migration Quiz: no bridge */' });
     return intercepted.continue();
@@ -120,7 +125,7 @@ async function inspect(browser, origin, route, width, reference = false, reduce 
   } finally {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
-    const report = { baseline, scope: 'Chromium local checkout. External services and font CDN blocked. Computed styles, geometry and PNGs compared for the foundations migration only; not a redesign or live-server E2E approval.', passed: tests.filter(t => t.passed).length, failed: tests.filter(t => !t.passed).length, tests };
+    const report = { baseline, scope: 'Chromium local checkout. External services and font CDN blocked. Computed styles, geometry and PNGs compared for the foundations migration only; later motion.css is explicitly isolated in both arms and tested separately with real interactions. Not a redesign or live-server E2E approval.', passed: tests.filter(t => t.passed).length, failed: tests.filter(t => !t.passed).length, tests };
     fs.writeFileSync(path.join(out, 'foundations-qa.json'), JSON.stringify(report, null, 2));
   }
   const failures = tests.filter(t => !t.passed);

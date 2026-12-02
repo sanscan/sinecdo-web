@@ -152,7 +152,7 @@ async function keyboardFocus(page, locator) {
     const pseudo = (locator, name) => locator.evaluate((el, pseudoName) => {
       const s = getComputedStyle(el, pseudoName);
       return { animation: s.animationName, duration: s.animationDuration, iterations: s.animationIterationCount,
-        opacity: Number(s.opacity), pointer: s.pointerEvents, background: s.backgroundImage, position: s.backgroundPosition };
+        opacity: Number(s.opacity), content: s.content, pointer: s.pointerEvents, background: s.backgroundImage, position: s.backgroundPosition };
     }, name);
     for (const route of ['/', '/en/', '/it/', '/quest/?lang=es', '/quest/?lang=en', '/quest/?lang=it']) {
       const f = await open(route, 1440);
@@ -162,7 +162,7 @@ async function keyboardFocus(page, locator) {
       check(label + ' shared motion sheet loaded', await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sc-motion-version').trim()) === '"1.0.0"');
       await page.mouse.move(0, 0);
       const idle = await pseudo(primary, '::after');
-      check(label + ' no idle sweep', idle.animation === 'none' && idle.opacity === 0);
+      check(label + ' no idle sweep', idle.animation === 'none' && idle.opacity === 0 && idle.content === 'none');
       await primary.hover();
       const start = await pseudo(primary, '::after');
       check(label + ' one finite 620ms sweep', start.animation === 'sc-specular-sweep' && start.duration === '0.62s' && start.iterations === '1' && start.pointer === 'none', JSON.stringify(start));
@@ -174,7 +174,7 @@ async function keyboardFocus(page, locator) {
         const s = getComputedStyle(el, '::after');
         return { opacity: Number(s.opacity), position: s.backgroundPosition };
       });
-      check(label + ' sweep visible mid-animation', !!mid && mid.opacity > 0 && mid.position !== '100% 50%', JSON.stringify(mid));
+      check(label + ' sweep visible mid-animation', !!mid && mid.opacity > .95 && Math.abs(parseFloat(mid.position) - 50) < .5, JSON.stringify(mid));
       if (route === '/') await primary.screenshot({ path: path.join(out, 'motion-primary-sweep.png') });
       await primary.evaluate(el => {
         const a = el.getAnimations({subtree:true}).find(a => a.animationName === 'sc-specular-sweep');
@@ -212,7 +212,7 @@ async function keyboardFocus(page, locator) {
       const button = p.locator('.hero-actions .button:not(.secondary)').first();
       await button.hover();
       const s = await pseudo(button, '::after');
-      check('Motion accessibility ' + JSON.stringify(options) + ' no sweep', s.animation === 'none' && s.opacity === 0, JSON.stringify(s));
+      check('Motion accessibility ' + JSON.stringify(options) + ' no sweep', s.animation === 'none' && s.opacity === 0 && s.content === 'none', JSON.stringify(s));
       if (options.reducedMotion || options.forcedColors) check('Motion accessibility ' + JSON.stringify(options) + ' no pulse', (await pseudo(p.locator('.hero-copy .eyebrow').first(), '::after')).animation === 'none');
       await finish(f, 'Motion accessibility ' + JSON.stringify(options));
     }
