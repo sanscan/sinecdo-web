@@ -20,7 +20,9 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
  const before=execFileSync('git',['show','5540d5bb7dda0397459d63f1fc7e0b9f9aab71cb:'+source],{encoding:'utf8'});
  const after=fs.readFileSync(path.join(root,source),'utf8');
  const strip=s=>s.replace(/<link rel="stylesheet" href="\/assets\/design-system\/(?:visual-assets|institutional-hero)\.css\?v=[^"]+">/g,'').replace(/<figure class="sc-quiz-visual" aria-hidden="true">[\s\S]*?<\/figure>/g,'');
- check(route+' approved content, links and forms unchanged',strip(after)===before);
+ // The sequence increment has its own strict content and interaction checks.
+ const outsideSequences=s=>s.replace(/<section\b[^>]*\bid="(?:problema|metodo)"[^>]*>[\s\S]*?<\/section>/g,'').replace(/<link rel="stylesheet" href="\/assets\/design-system\/institutional-sequence\.css\?v=[^"]+">/g,'').replace(/<script defer src="\/assets\/design-system\/institutional-sequence\.js\?v=[^"]+"><\/script>/g,'');
+ check(route+' approved content, links and forms outside edited sequences unchanged',outsideSequences(strip(after))===outsideSequences(before));
  for(const width of [390,720,980,1440]){
  const ctx=await browser.newContext({viewport:{width,height:960},locale:route==='/en/'?'en-US':route==='/it/'?'it-IT':'es-AR',reducedMotion:'reduce'});
  const forbidden=[],errors=[],missing=[];
