@@ -297,6 +297,11 @@ const server = http.createServer((req, res) => {
   };
   fs.writeFileSync(path.join(out, 'responsive-qa.json'), JSON.stringify(report, null, 2));
   console.log('ALL RESPONSIVE CHECKS PASSED: ' + report.passed);
+  // Dedicated Creator Partners checks run only after the existing regression suite succeeds.
+  if (fs.existsSync(path.join(root, 'creator-partners', 'index.html'))) {
+    const cp = spawnSync(process.execPath, ['qa/creator-partners.cjs'], {cwd: root, stdio: 'inherit'});
+    assert.equal(cp.status, 0, 'Creator Partners isolated QA failed');
+  }
 })().catch(error => {
   console.error(error);
   server.close();
