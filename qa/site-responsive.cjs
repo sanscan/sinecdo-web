@@ -298,6 +298,9 @@ const server = http.createServer((req, res) => {
   };
   fs.writeFileSync(path.join(out, 'responsive-qa.json'), JSON.stringify(report, null, 2));
   console.log('ALL RESPONSIVE CHECKS PASSED: ' + report.passed);
+  // Verify the shared editorial refresh with actual browser geometry and motion preferences.
+  const editorial = spawnSync(process.execPath, ['qa/editorial-tech.cjs'], {cwd: root, stdio: 'inherit'});
+  assert.equal(editorial.status, 0, 'Shared editorial QA failed');
   // Dedicated Creator Partners checks run only after the existing regression suite succeeds.
   if (fs.existsSync(path.join(root, 'creator-partners', 'index.html'))) {
     const cp = spawnSync(process.execPath, ['qa/creator-partners.cjs'], {cwd: root, stdio: 'inherit'});
