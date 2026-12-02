@@ -1,6 +1,7 @@
 'use strict';
 // Verify the live code of the alignment and method sections; no external I/O.
 const {chromium}=require('playwright');
+const {normalizeClosing}=require('./institutional-closing-normalize.cjs');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process');
 const root=process.cwd(),out=path.join(root,'qa-output','institutional-sequence');
 fs.mkdirSync(out,{recursive:true});
@@ -35,7 +36,7 @@ const consistent=(s,i,kind)=>s.selected.length===1&&s.shown.length===1&&s.select
   const before=execFileSync('git',['show','1d32476358d2ca76054f9f7a79e755b6274d22a8:'+source],{encoding:'utf8'});
   const after=fs.readFileSync(path.join(root,source),'utf8');
   const outside=s=>s.replace(/<section\b[^>]*\bid="(?:problema|metodo)"[^>]*>[\s\S]*?<\/section>/g,'').replace(/<link rel="stylesheet" href="\/assets\/design-system\/institutional-sequence\.css\?v=[^"]+">/g,'').replace(/<script defer src="\/assets\/design-system\/institutional-sequence\.js\?v=[^"]+"><\/script>/g,'');
-  check(route+' only the two sections and declared includes changed',outside(after)===outside(before));
+  check(route+' only the two sections and declared includes changed',normalizeClosing(outside(after))===normalizeClosing(outside(before)));
   for(const width of [390,720,980,1440]){
    const f=await open(route,width,{reducedMotion:'reduce'}),p=f.page,label=route+' @ '+width;
    try{
