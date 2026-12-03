@@ -1,0 +1,7 @@
+/* Original Figma exports: no third-party icon dependency. Use HTML width/height from manifest. */
+.sc-vector { display:block; max-width:100%; height:auto; flex-shrink:0; }
+.sc-vector--icon { vertical-align:middle; object-fit:contain; }
+.sc-vector--decorative { pointer-events:none; user-select:none; }
+.sc-signal-divider { display:flex; align-items:center; gap:var(--sc-space-8); }
+.sc-signal-divider::before,.sc-signal-divider::after { content:""; flex:1; height:1px; background:var(--sc-border-aqua); }
+.sc-signal-divider > span { width:6px; height:6px; flex:none; border-radius:var(--sc-radius-pill); background:var(--sc-aqua); }

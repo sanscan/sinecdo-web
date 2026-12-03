@@ -1,0 +1,26 @@
+/* Editorial Tech Motion & Cursor 2.0 — one module for institutional and Creator Partners.
+   Native cursors are preserved for form fields, keyboard, touch, disabled controls and reduced motion. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html body:is(.cp-page,.sc-home) :is(a[href],summary):not([aria-disabled="true"]){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='%2363e6d2' stroke='%23121514'/%3E%3Cpath d='M9 19L19 9M10 9H19V18' fill='none' stroke='%23121514' stroke-width='2'/%3E%3C/svg%3E") 14 14,pointer}
+ html body:is(.cp-page,.sc-home) :is(.cp-cta,.cp-menu,.button:not(.secondary),.sc-stepper-tab,.sc-button):not(:disabled):not([aria-disabled="true"]){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Crect x='2' y='2' width='26' height='26' rx='12' fill='%23121514' stroke='%2363e6d2'/%3E%3Cpath d='M8 15H22M16 9L22 15L16 21' stroke='%2363e6d2' stroke-width='2' fill='none'/%3E%3C/svg%3E") 15 15,pointer}
+ html body:is(.cp-page,.sc-home) :is(.cp-art,.sc-home-trust-art,.sc-quiz-visual){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23121514' fill-opacity='.75' stroke='%2363e6d2'/%3E%3Cpath d='M16 3V12M16 20V29M3 16H12M20 16H29' stroke='%2363e6d2' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%2363e6d2'/%3E%3C/svg%3E") 16 16,crosshair}
+ .cp-page .cp-art:hover .cp-art-glow,.sc-home .sc-home-trust-art:hover .sc-home-glow{opacity:1}
+ .sc-home .sc-quiz-visual:hover::after{opacity:1}
+}
+@keyframes cp-reveal{from{opacity:.82;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cp-signal-in{from{opacity:.25}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .cp-in-view,.sc-editorial-in-view{animation:cp-reveal 480ms var(--sc-ease-enter) both}
+ .cp-art.cp-in-view .cp-hud,.cp-art.cp-in-view .cp-art-dots,.sc-editorial-in-view .sc-home-hud{animation:cp-signal-in 720ms var(--sc-ease-enter) both}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body:is(.cp-page,.sc-home) :is(.cp-in-view,.sc-editorial-in-view,.cp-hud,.sc-home-hud,.cp-art-glow,.sc-home-glow){animation:none!important;transition:none!important}
+ .cp-page *, .cp-page *::before,.cp-page *::after{animation-duration:0ms!important;transition-duration:0ms!important}
+}
+@media(forced-colors:active){
+ body:is(.cp-page,.sc-home) :is(.cp-art-glow,.cp-hud,.cp-art>.cp-motif,.cp-terrain,.sc-home-hud,.sc-home-glow){display:none}
+ .cp-page :is(.cp-pill,.cp-mini-card,.cp-role,.cp-cta){border:1px solid ButtonText}
+ body:is(.cp-page,.sc-home) :focus-visible{outline-color:Highlight}
+ body:is(.cp-page,.sc-home) :is(a[href],button,.cp-art,.sc-home-trust-art,.sc-quiz-visual):not(:disabled){cursor:auto!important}
+}
