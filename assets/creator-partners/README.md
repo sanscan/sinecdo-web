@@ -10,3 +10,6 @@ The owner confirmed that partners@sinecdo.com was created and is the notificatio
 
 ## Shared editorial system
 V4 motion/cursor behavior now lives in assets/design-system/editorial-tech-motion.css and .js, used by Creator Partners and all three institutional home locales. Institutional visual adaptation uses institutional-editorial-tech.css. Both retain native fallbacks.
+
+## 2026-12-03 — intake release candidate
+Frontend production readiness and dedicated receiver source prepared; staging remains simulated. See integrations/creator-partners/RELEASE.md. No real endpoint deployment, credentials, privacy approval, or release implied. Production form remains disabled until both private gates and receiver are verified. No changes to B2B.
