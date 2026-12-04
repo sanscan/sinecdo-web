@@ -12,7 +12,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applica
     const q=r.request(),u=new URL(q.url());
     if(u.origin!==origin){if(!['fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname))external.push(u.hostname);return r.abort();}
     if(u.pathname===endpoint){
-     if(q.method()==='GET')return r.fulfill({status:mode==='ready'?200:503,json:mode==='ready'?{ok:true,ready:true,privacy_version:'CP-2026-12-03.1',token:'synthetic-form-token'}:{ok:false,code:'not_configured'}});
+     if(q.method()==='GET')return r.fulfill({status:mode==='ready'?200:503,json:mode==='ready'?{ok:true,ready:true,privacy_version:'CP-2026-12-04.1',token:'synthetic-form-token'}:{ok:false,code:'not_configured'}});
      requests.push(q.postDataJSON());postCount++;
      if(behavior==='timeout')return r.fulfill({status:503,json:{ok:false,code:'upstream'}});
      if(behavior==='mismatch')return r.fulfill({status:200,json:{ok:true,request_id:crypto.randomUUID(),receipt:'CP-'+'a'.repeat(24)}});

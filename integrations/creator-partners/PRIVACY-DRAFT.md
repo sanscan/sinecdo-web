@@ -1,23 +1,33 @@
-# Aviso específico Creator Partners — borrador CP-2026-12-03.1
+# Aviso específico Creator Partners — borrador CP-2026-12-04.1
 
-NO PUBLICAR COMO TEXTO DEFINITIVO hasta completar la revisión jurídica del aviso, el plazo de conservación y el procedimiento de ejercicio de derechos. No se declara cumplimiento jurídico automático.
+**Estado: borrador para validación.** No habilitar la captación hasta completar la revisión legal, aprobar el plazo operativo de conservación y verificar el circuito de derechos y las pruebas E2E. Este texto no constituye dictamen jurídico.
 
-Identificación del responsable: el titular del proyecto identifica a Sinecdo como responsable de la base de datos de postulaciones de Creator Partners. No inventar una persona física, razón social distinta ni CUIT.
+## Responsable y domicilio
+El responsable de la base de datos de postulaciones de Creator Partners es **Sinecdo**. Domicilio informado por el titular: **Marmol 3250, Buenos Aires, Argentina**. Este domicilio se incorpora en el aviso de privacidad; no se agrega a la Home ni al copy comercial.
 
-Decisión editorial del titular: no incluir domicilio en la Home ni en copy comercial, y no publicar un domicilio en ningún otro lugar por instrucción expresa. No solicitar ni inventar una dirección.
+Canal para consultas de privacidad y ejercicio de derechos: diagnostico@sinecdo.com. Contacto operativo de Creator Partners: partners@sinecdo.com.
 
-Gate jurídico pendiente: la Ley 25.326, art. 6(b), establece que al recabar datos personales debe informarse la identidad y el domicilio del responsable. La Resolución AAIP 86/2019 incluye la identificación del responsable y su domicilio entre los datos de los términos y condiciones para formularios/servicios online. Esta exigencia no se resuelve con una decisión de diseño ni se interpreta como dispensada por la instrucción editorial. Antes de activar el formulario, requerir revisión jurídica para determinar la forma de cumplimiento aplicable sin publicar datos inventados. Referencias oficiales:
-- https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion
-- https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-86-2019-323901/texto
+## Finalidad
+Registrar y evaluar una postulación voluntaria a Sinecdo Creator Partners, comprender la especialidad del creador y las necesidades de su comunidad, revisar el encaje de una posible colaboración y contactar al interesado en relación con esa postulación. La postulación no constituye aceptación, contrato ni garantía de ingresos. Postularse no suscribe a newsletters ni campañas de marketing.
 
-Finalidad: registrar y evaluar una postulación voluntaria a Sinecdo Creator Partners, comprender la especialidad del creador y las necesidades de su comunidad, contactar al interesado para revisar encaje y mantener trazabilidad de la solicitud. La postulación no constituye aceptación, contrato ni garantía de ingresos.
+## Datos tratados y carácter de los campos
+El formulario solicita nombre y apellido, email, país, identificador de Instagram, especialidad, respuestas sobre necesidades de la comunidad, situación del producto digital y disposición a validarlo y promocionarlo. El sitio web y otros canales son opcionales. Los campos marcados como obligatorios son necesarios para evaluar la postulación; si no se completan, Sinecdo no podrá evaluarla. El formulario muestra por separado la aceptación del tratamiento para evaluar la postulación y la autorización de contacto para darle seguimiento; ambas casillas son obligatorias en la implementación actual. No solicitar contraseñas ni datos personales de terceros.
 
-Datos: nombre, email, país, identificador de Instagram, especialidad, otros canales/web opcionales, descripción de necesidades de audiencia, producto digital actual, disposición a validar/promocionar, consentimientos y versión del aviso, fecha, identificador y atribución técnica mínima. No solicitar contraseñas ni datos de terceros. La dirección IP no se usa para marketing; se utiliza un identificador HMAC temporal para limitar abuso, sin conservar la IP en el registro de postulaciones.
+## Proveedores, almacenamiento y seguridad
+La operación utiliza Hostinger para infraestructura web y correo, y Google Apps Script y Google Sheets para el registro interno, CRM y notificaciones. El acceso se limita a operadores autorizados. No se envían datos personales ni texto libre a Google Analytics 4. Se aplican controles de acceso, minimización, deduplicación y protección contra abuso; ningún sistema conectado a Internet puede garantizar riesgo cero.
 
-Proveedores: Hostinger (web y correo), Google (Apps Script y Sheets para CRM y notificaciones). Acceso limitado a operadores autorizados. No se envían datos personales ni texto libre a GA4. No se activa publicidad ni newsletter por postularse.
+## Conservación
+Los datos se conservan sólo mientras sean necesarios para evaluar y dar seguimiento a la postulación, gestionar una relación activa o cumplir obligaciones aplicables. Se revisan y suprimen cuando dejan de ser necesarios, salvo obligación legal de conservación. **Antes de habilitar el formulario debe aprobarse un plazo operativo específico para postulaciones que no avanzan y asignarse quién ejecutará su depuración.**
 
-Conservación: registros necesarios para evaluación, seguimiento consentido, relación activa u obligaciones aplicables; revisión y eliminación según política aprobada. Contadores de abuso expiran en ventanas de 15 minutos/24 horas y se depuran al procesar solicitudes. El identificador técnico y el historial de interacción sirven para prevenir duplicados y trazabilidad. Definir plazo y responsable de depuración de postulaciones no activas antes de activar.
+## Derechos
+La persona titular puede solicitar acceso, rectificación, actualización o supresión de sus datos y retirar el permiso de contacto. Las solicitudes se reciben en diagnostico@sinecdo.com y se validan para evitar revelar información a terceros. Conforme a la Ley 25.326, las solicitudes de acceso deben responderse dentro de diez (10) días corridos y las de rectificación, actualización o supresión dentro de cinco (5) días hábiles. También puede presentarse un reclamo ante la Agencia de Acceso a la Información Pública (AAIP): https://www.argentina.gob.ar/aaip/datospersonales/derechos.
 
-Contacto para privacidad: diagnostico@sinecdo.com (canal vigente del aviso general). Contacto operativo de Partners: partners@sinecdo.com. Derechos y retiro de consentimiento según aviso general y normativa aplicable.
+## Pendiente antes de activar
+1. Revisión legal final de la identificación del responsable, domicilio, texto y consentimientos.
+2. Aprobar el plazo específico de conservación de postulaciones no convertidas y el responsable de depuración.
+3. Verificar Apps Script QA, registro atómico, deduplicación, outbox y recepción de correos.
+4. Crear la configuración privada de producción fuera de public_html, con permisos restrictivos.
+5. Ejecutar prueba E2E sintética autorizada con lectura de CRM y comprobación de notificación.
+6. Sólo después de aprobar estos puntos, habilitar flags, navegación e indexación.
 
-Pendiente antes de publicar/activar: revisión jurídica del aviso específico; confirmación del mecanismo de información requerido por el art. 6(b) compatible con la instrucción de no publicar domicilio; plazo de conservación y procedimiento de derechos. Consentimiento de privacidad y de contacto siguen separados. No se habilita el receptor productivo hasta aprobación explícita y configuración privada.
+Versión de consentimiento para el formulario, PHP, Apps Script, configuración y QA: `CP-2026-12-04.1`.

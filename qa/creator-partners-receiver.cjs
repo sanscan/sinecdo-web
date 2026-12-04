@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto');
 let tests=0;function check(name,fn){fn();tests++;console.log('PASS CP receiver '+name);}
-const props={CP_MODE:'qa',CP_CRM_ID:'QA_ONLY_SHEET_01234567890123456789',CP_LIVE_CRM_ID:'LIVE_ONLY_SHEET_01234567890123456789',CP_RELAY_SECRET:'a'.repeat(64),CP_ENABLED:'true',CP_PRIVACY_APPROVED:'false',CP_PRIVACY_VERSION:'CP-2026-12-03.1'};
+const props={CP_MODE:'qa',CP_CRM_ID:'QA_ONLY_SHEET_01234567890123456789',CP_LIVE_CRM_ID:'LIVE_ONLY_SHEET_01234567890123456789',CP_RELAY_SECRET:'a'.repeat(64),CP_ENABLED:'true',CP_PRIVACY_APPROVED:'false',CP_PRIVACY_VERSION:'CP-2026-12-04.1'};
 let tables={},mails=[],batches=0,failBatch=false,failMail=false,quota=100,locked=false;
 const signedBytes=b=>Array.from(b,x=>x>127?x-256:x);
 const fakeSheet=(id)=>({getSheetId:()=>id,getLastColumn:()=>tables[id][0].length,getLastRow:()=>tables[id].length,getRange:()=>({getValues:()=>structuredClone(tables[id])})});

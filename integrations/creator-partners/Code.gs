@@ -3,7 +3,7 @@
  * Enable Advanced Google Sheets service v4. All writes use typed stringValue
  * and atomic batchUpdate. Configure script properties outside source control.
  */
-const CP_PRIVACY = 'CP-2026-12-03.1';
+const CP_PRIVACY = 'CP-2026-12-04.1';
 const CP_NOTIFY = 'partners@sinecdo.com';
 const CP_LEADS = ['Lead_ID','Creator_ID','Nombre','Instagram_Handle','Instagram_URL','IGSID','Email','Pais','Idioma','Web_Otros_Canales','Nicho_ID','Especialidad_Declarada','Seguidores_Declarados','Seguidores_Observados','Seguidores_Fecha','Seguidores_Fuente','Problema_Audiencia','Producto_Digital_Actual','Producto_Hipotetico','Disposicion_Validar_Promocionar','Fit','Motivo_Fit','Source_Channel','Source_Ref','UTM_Source','UTM_Medium','UTM_Campaign','Entry_Point','First_Touch_At','Last_Touch_At','Landing_URL','Privacy_Accepted','Privacy_Version','Contact_Requested','Contact_Consent_At','Email_Proposal_Consent','Marketing_Consent','Opt_Out_At','Do_Not_Contact','Status','Owner','Qualification_Score','Qualification_Notes','Next_Action','Next_Action_At','Last_Response_At','Meeting_Invited_At','Meeting_Booked_At','Proposal_Sent_At','Agreement_Signed_At','Lost_Reason','Created_At','Updated_At'];
 const CP_EVENTS = ['Interaction_ID','Lead_ID','Creator_ID','Timestamp_UTC','Channel','Direction','Event_Type','Provider_Event_ID','Source_Ref','Campaign','Summary_Sanitizado','Consent_Status','Messaging_Window_Expires_At','Automation_State','Human_Handoff','Delivery_Status','Provider_ID','Error_Code','Approved_By','Approved_At','Request_ID','Receipt','Fingerprint'];
