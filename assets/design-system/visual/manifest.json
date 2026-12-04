@@ -1,0 +1,343 @@
+{
+  "version": "1.0.0",
+  "source": "https://www.figma.com/design/60zlnPJ1kmX4meinJ9GPNB?node-id=20-5",
+  "export": "Figma component exportAsync SVG_STRING; original geometry and colors",
+  "assets": [
+    {
+      "name": "Icon / Arrow Up Right",
+      "node": "20:10",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/arrow-up-right.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Arrow Right",
+      "node": "20:13",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/arrow-right.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Arrow Left",
+      "node": "20:16",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/arrow-left.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Chevron Down",
+      "node": "20:19",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/chevron-down.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Chevron Right",
+      "node": "20:22",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/chevron-right.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Plus",
+      "node": "20:25",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/plus.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Minus",
+      "node": "20:28",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/minus.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Check",
+      "node": "20:31",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/check.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Close",
+      "node": "20:34",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/close.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / External Link",
+      "node": "20:37",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/external-link.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Search",
+      "node": "20:40",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/search.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Menu",
+      "node": "20:43",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/menu.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Play",
+      "node": "20:46",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/play.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Pause",
+      "node": "20:49",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/pause.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Signal",
+      "node": "20:52",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/signal.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Nodes",
+      "node": "20:55",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/nodes.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Target",
+      "node": "20:58",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/target.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Compass",
+      "node": "20:61",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/compass.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Shield Check",
+      "node": "20:64",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/shield-check.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Globe",
+      "node": "20:67",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/globe.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Mail",
+      "node": "20:70",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/mail.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Cursor",
+      "node": "20:73",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/cursor.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Grip",
+      "node": "20:76",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/grip.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Layers",
+      "node": "20:79",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/layers.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Sparkles",
+      "node": "20:82",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/sparkles.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Activity",
+      "node": "20:85",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/activity.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Filter",
+      "node": "20:88",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/filter.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Calendar",
+      "node": "20:91",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/calendar.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Icon / Users",
+      "node": "20:94",
+      "width": 24,
+      "height": 24,
+      "path": "/assets/design-system/visual/icons/users.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Signal Network",
+      "node": "20:109",
+      "width": 240,
+      "height": 140,
+      "path": "/assets/design-system/visual/motifs/signal-network.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Signal Path",
+      "node": "20:118",
+      "width": 260,
+      "height": 64,
+      "path": "/assets/design-system/visual/motifs/signal-path.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Alignment Rings",
+      "node": "20:125",
+      "width": 160,
+      "height": 160,
+      "path": "/assets/design-system/visual/motifs/alignment-rings.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Modular Grid",
+      "node": "20:134",
+      "width": 180,
+      "height": 120,
+      "path": "/assets/design-system/visual/motifs/modular-grid.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Corner Brackets",
+      "node": "20:139",
+      "width": 160,
+      "height": 120,
+      "path": "/assets/design-system/visual/motifs/corner-brackets.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Signal Orbit",
+      "node": "20:146",
+      "width": 180,
+      "height": 140,
+      "path": "/assets/design-system/visual/motifs/signal-orbit.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Asset / Signal Frame",
+      "node": "20:154",
+      "width": 200,
+      "height": 140,
+      "path": "/assets/design-system/visual/motifs/signal-frame.svg",
+      "usage": "original Figma SVG"
+    },
+    {
+      "name": "Misc / Section Marker",
+      "node": "32:80",
+      "width": 185,
+      "height": 100,
+      "path": "/assets/design-system/visual/specimens/section-marker.svg",
+      "usage": "reference specimen; outlined example text, not live UI"
+    },
+    {
+      "name": "Misc / Signal Chip",
+      "node": "32:84",
+      "width": 128,
+      "height": 100,
+      "path": "/assets/design-system/visual/specimens/signal-chip.svg",
+      "usage": "reference specimen; outlined example text, not live UI"
+    },
+    {
+      "name": "Misc / Editorial Quote",
+      "node": "32:87",
+      "width": 320,
+      "height": 332,
+      "path": "/assets/design-system/visual/specimens/editorial-quote.svg",
+      "usage": "reference specimen; outlined example text, not live UI"
+    },
+    {
+      "name": "Misc / Data Bar",
+      "node": "32:91",
+      "width": 240,
+      "height": 30,
+      "path": "/assets/design-system/visual/specimens/data-bar.svg",
+      "usage": "reference specimen; outlined example text, not live UI"
+    },
+    {
+      "name": "Misc / Step Marker",
+      "node": "32:95",
+      "width": 136,
+      "height": 100,
+      "path": "/assets/design-system/visual/specimens/step-marker.svg",
+      "usage": "reference specimen; outlined example text, not live UI"
+    },
+    {
+      "name": "Misc / Signal Divider",
+      "node": "32:99",
+      "width": 186,
+      "height": 100,
+      "path": "/assets/design-system/visual/specimens/signal-divider.svg",
+      "usage": "reference specimen; outlined example text, not live UI"
+    }
+  ]
+}

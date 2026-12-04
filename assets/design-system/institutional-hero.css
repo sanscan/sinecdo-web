@@ -1,0 +1,57 @@
+/* Sinecdo institutional art direction — hero and diagnostic entry v1.
+   Existing approved content and CTA targets; no new runtime JavaScript. */
+.hero {
+  min-height:calc(100svh - var(--sc-header-desktop));
+  grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);
+  gap:clamp(32px,4vw,64px);
+  padding-block:clamp(52px,6.5vw,94px);
+  align-items:center;
+}
+.hero-copy,.hero .quiz-banner { min-width:0; }
+.hero .hero-copy h1 {
+  font-family:var(--sc-font-editorial);
+  font-weight:var(--sc-weight-display);
+  font-size:clamp(46px,5.1vw,76px);
+  letter-spacing:var(--sc-tracking-h1);
+  line-height:1.02;
+  max-width:100%;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+.hero-copy > p:not(.eyebrow):not(.microcopy) { max-width:56ch; }
+.hero .hero-actions .button {
+  max-width:100%; min-width:0; padding-block:12px; line-height:1.35; text-align:center;
+}
+.hero .quiz-banner {
+  align-self:center; justify-content:flex-start; min-height:0;
+  gap:var(--sc-space-20); padding:clamp(24px,3.2vw,40px);
+  background:var(--sc-bg-surface); border:1px solid var(--sc-border-aqua);
+  border-radius:var(--sc-radius-hero);
+}
+.hero .quiz-banner .eyebrow { color:var(--sc-aqua); }
+.hero .quiz-banner .sc-quiz-visual {
+  display:flex; align-items:center; justify-content:center;
+  align-self:stretch; min-height:0;
+  margin:0; padding:0 0 var(--sc-space-12);
+  border-bottom:1px solid var(--sc-border-default);
+}
+.hero .quiz-banner .sc-quiz-visual img { display:block; flex:none; max-width:100%; height:auto; }
+.hero .quiz-banner h2 {
+  font-family:var(--sc-font-editorial);
+  font-weight:var(--sc-weight-strong); font-size:clamp(28px,2.8vw,40px);
+  line-height:1.12; letter-spacing:var(--sc-tracking-h3); text-wrap:balance;
+  overflow-wrap:break-word;
+}
+.hero .quiz-banner .button { max-width:100%; min-width:0; padding-block:12px; line-height:1.35; text-align:center; }
+.hero .quiz-banner .quiz-caption { color:var(--sc-text-secondary); }
+@media(max-width:980px) {
+  .hero { grid-template-columns:minmax(0,1fr); min-height:auto; gap:var(--sc-space-40); }
+  .hero .hero-copy h1 { font-size:clamp(46px,7.4vw,70px); max-width:20ch; }
+  .hero .quiz-banner { width:100%; max-width:640px; justify-self:start; }
+}
+@media(max-width:720px) {
+  .hero { padding-block:var(--sc-space-48) var(--sc-space-64); }
+  .hero .hero-copy h1 { font-size:clamp(42px,10.8vw,56px); }
+  .hero .hero-actions .button { width:100%; }
+  .hero .quiz-banner { gap:var(--sc-space-16); padding:var(--sc-space-24); }
+}
