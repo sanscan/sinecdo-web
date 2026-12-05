@@ -20,7 +20,7 @@
   const note = document.getElementById('cp-demo-note');
   const production = ['sinecdo.com','www.sinecdo.com'].includes(location.hostname);
   const endpoint='/api/creator-partners-intake.php';
-  const privacyVersion='CP-2026-12-04.1';
+  const privacyVersion='CP-2026-12-05.1';
   const fieldIds=['name','email','country','instagram','specialty','web','community','product','fit'];
   let token='',ready=false,busy=false,requestId='',lastPayload='',confirmed=false;
   const show=(message)=>{status.hidden=false;status.textContent=message;};

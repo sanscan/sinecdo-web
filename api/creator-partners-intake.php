@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /* Independent Creator Partners receiver. No B2B fallback, no secrets in repo. */
 const CP_VERSION = 'cp-intake-1';
-const CP_PRIVACY_VERSION = 'CP-2026-12-04.1';
+const CP_PRIVACY_VERSION = 'CP-2026-12-05.1';
 function cp_reply(int $status, array $body): never {
     http_response_code($status);
     echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
