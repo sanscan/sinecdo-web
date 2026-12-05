@@ -1,7 +1,7 @@
 'use strict';
 // Original asset and hero QA. Local checkout only; no intake or analytics.
 const {chromium}=require('playwright');
-const {normalizeClosing}=require('./institutional-closing-normalize.cjs');
+const {normalizeClosing,stripCreatorFooter}=require('./institutional-closing-normalize.cjs');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process');
 const root=process.cwd(),out=path.join(root,'qa-output','visual-assets');
 fs.mkdirSync(out,{recursive:true});
@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
  const strip=s=>s.replace(/<link rel="stylesheet" href="\/assets\/design-system\/(?:visual-assets|institutional-hero)\.css\?v=[^"]+">/g,'').replace(/<figure class="sc-quiz-visual" aria-hidden="true">[\s\S]*?<\/figure>/g,'');
  // The sequence increment has its own strict content and interaction checks.
  const outsideSequences=s=>s.replace(/<section\b[^>]*\bid="(?:problema|metodo)"[^>]*>[\s\S]*?<\/section>/g,'').replace(/<link rel="stylesheet" href="\/assets\/design-system\/institutional-sequence\.css\?v=[^"]+">/g,'').replace(/<script defer src="\/assets\/design-system\/institutional-sequence\.js\?v=[^"]+"><\/script>/g,'');
- check(route+' approved content, links and forms outside edited sequences unchanged',normalizeClosing(outsideSequences(strip(after)))===normalizeClosing(outsideSequences(before)));
+ check(route+' approved content, links and forms outside edited sequences unchanged',normalizeClosing(outsideSequences(strip(stripCreatorFooter(after,route==='/'?'es':route.split('/')[1]))))===normalizeClosing(outsideSequences(before)));
  for(const width of [390,720,980,1440]){
  const ctx=await browser.newContext({viewport:{width,height:960},locale:route==='/en/'?'en-US':route==='/it/'?'it-IT':'es-AR',reducedMotion:'reduce'});
  const forbidden=[],errors=[],missing=[];
