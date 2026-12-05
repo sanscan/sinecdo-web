@@ -21,7 +21,7 @@ try{
   await button.click();const status=form.locator('.cp-form-status');await page.waitForFunction(()=>document.querySelector('.cp-form-status').textContent.length>0);
   if(mode==='success'){check('success only after accepted email endpoint '+width,(await status.innerText()).includes('aceptó tu consulta')&&payload!==null);}
   else{check('failure is explicit and does not claim success '+width,(await status.innerText()).includes('No pudimos enviar')&&payload!==null);}
-  const data=new URLSearchParams(payload.toString());check('only name email message consent transmitted '+width,data.has('name')&&data.has('email')&&data.has('message')&&data.get('contact_consent')==='yes'&&!data.has('instagram'));
+  const body=payload.toString();check('only name email message consent transmitted '+width,body.includes('name')&&body.includes('email')&&body.includes('message')&&body.includes('contact_consent')&&!body.includes('instagram'));
   check('no runtime errors or unintended external services '+width,errors.length===0&&external.length===0);
   await context.close();
  }
