@@ -303,7 +303,9 @@ const server = http.createServer((req, res) => {
   assert.equal(editorial.status, 0, 'Shared editorial QA failed');
   // Dedicated Creator Partners checks run only after the existing regression suite succeeds.
   if (fs.existsSync(path.join(root, 'creator-partners', 'index.html'))) {
-    const cp = spawnSync(process.execPath, ['qa/creator-partners.cjs'], {cwd: root, stdio: 'inherit'});
+    const dedicated=['qa/creator-partners.cjs','qa/creator-partners-mailto.cjs'].find(file=>fs.existsSync(path.join(root,file)));
+    assert.ok(dedicated, 'Creator Partners route requires a dedicated regression suite');
+    const cp = spawnSync(process.execPath, [dedicated], {cwd: root, stdio: 'inherit'});
     assert.equal(cp.status, 0, 'Creator Partners isolated QA failed');
   }
 })().catch(error => {

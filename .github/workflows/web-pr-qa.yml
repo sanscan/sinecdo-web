@@ -87,6 +87,10 @@ jobs:
         if: ${{ hashFiles('qa/creator-partners-production.cjs') != '' }}
         run: node qa/creator-partners-production.cjs
 
+      - name: Creator Partners email contact browser QA (no sends)
+        if: ${{ hashFiles('qa/creator-partners-mailto.cjs') != '' }}
+        run: node qa/creator-partners-mailto.cjs
+
       - name: Existing lead + analytics regression (all external services mocked)
         run: node qa/ga4-browser.cjs
 
