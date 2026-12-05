@@ -4,7 +4,7 @@ const root=process.cwd(),origin='https://sinecdo.com',endpoint='/api/creator-par
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 (async()=>{const browser=await chromium.launch();let checks=0;const check=(n,v)=>{assert.ok(v,n);checks++;console.log('PASS CP email contact '+n);};
 try{
- for(const home of ['index.html','en/index.html','it/index.html']){const h=fs.readFileSync(path.join(root,home),'utf8'),footer=h.match(/<footer[\\s\\S]*?<\\/footer>/)?.[0]||'';check('homepage footer links to Creator Partners '+home,footer.includes('href="/creator-partners/" hreflang="es-AR"'));}
+ for(const home of ['index.html','en/index.html','it/index.html']){const h=fs.readFileSync(path.join(root,home),'utf8'),i=h.indexOf('<footer'),j=h.indexOf('</footer>',i),footer=i>=0&&j>=0?h.slice(i,j+9):'';check('homepage footer links to Creator Partners '+home,footer.includes('href="/creator-partners/" hreflang="es-AR"'));}
  check('sitemap includes Creator Partners',fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('<loc>'+origin+'/creator-partners/</loc>'));
  for(const width of [390,720,980,1440])for(const mode of ['success','failure']){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});let payload=null,external=[],errors=[];
