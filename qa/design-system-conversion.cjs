@@ -2,7 +2,7 @@
 // Institutional conversion surface QA. All services blocked; no real submissions.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{execFileSync}=require('node:child_process');
-const {normalizeClosing,include,motif,icons}=require('./institutional-closing-normalize.cjs');
+const {normalizeClosing,creatorFooterMatch,stripCreatorFooter,include,motif,icons}=require('./institutional-closing-normalize.cjs');
 const root=process.cwd(),out=path.join(root,'qa-output','institutional-conversion');
 fs.mkdirSync(out,{recursive:true});
 const tests=[];const check=(name,pass,details='')=>{tests.push({name,pass:!!pass,details});console.log((pass?'PASS ':'FAIL ')+name+(pass?'':': '+details));};
@@ -13,7 +13,8 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
  for(const route of ['/','/en/','/it/']){
  const source=route==='/'?'index.html':route.slice(1)+'index.html',locale=route==='/'?'es':route.split('/')[1];
  const before=execFileSync('git',['show','b80b897042c9f6424815b2e400d3abf0b0c31d43:'+source],{encoding:'utf8'}),after=fs.readFileSync(path.join(root,source),'utf8');
- check(route+' entire approved source retained except declared decorations',normalizeClosing(after)===normalizeClosing(before));
+ check(route+' exactly one authorized localized Creator Partners footer anchor',!!creatorFooterMatch(after,locale));
+ check(route+' entire approved source retained except declared decorations and Creator Partners footer anchor',normalizeClosing(stripCreatorFooter(after,locale))===normalizeClosing(before));
  check(route+' exactly one stylesheet and original rings motif; four declared icons',after.split(include).length===2&&after.split(motif).length===2&&icons.every(i=>after.split(i).length===2));
  const form=s=>s.match(/<form\b[^>]*\bid="lead-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
  check(route+' B2B form markup and all field names untouched',!!form(before)&&form(after)===form(before));
@@ -39,7 +40,7 @@ const server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new UR
  check(label+' all closing panels and grids within viewport',data.fit&&data.overflow<=width+1&&data.gridData.every(g=>g.fit),JSON.stringify(data.gridData));
  check(label+' responsive column logic',data.gridData[0].cols.split(' ').length===(width<=720?1:2)&&data.gridData[1].cols.split(' ').length===(width<=980?1:2)&&data.gridData[3].cols.split(' ').length===(width<=980?1:2)&&data.gridData[4].cols.split(' ').length===(width<=720?1:2),JSON.stringify(data.gridData));
  check(label+' master rings and trust icons loaded, proportional and decorative',data.images.length===5&&data.images.every((im,i)=>im.natural[0]===(i===0?160:24)&&im.natural[1]===(i===0?160:24)&&Math.abs(im.ratio-1)<.02&&im.decorative),JSON.stringify(data.images));
- check(label+' diagnostic and footer actions fit with 44px targets',data.targets.length===4&&data.targets.every(t=>t.h>=44&&t.w>0&&t.fit)&&data.targets[0].href==='#solicitud',JSON.stringify(data.targets));
+ check(label+' diagnostic and footer actions fit with 44px targets',JSON.stringify(data.targets.map(t=>t.href))===JSON.stringify(['#solicitud',null,'#top','/creator-partners/','/privacy/'+locale+'/'])&&data.targets.every(t=>t.h>=44&&t.w>0&&t.fit),JSON.stringify(data.targets));
  check(label+' form fields fit, labelled, minimum 44px and 16px input text',data.fields.length===9&&data.fields.every(f=>f.h>=44&&f.fit&&parseFloat(f.font)>=16&&f.label)&&data.method==='post',JSON.stringify(data.fields));
  check(label+' offer facts and four trust signals preserved',/250/.test(data.price)&&data.trust===4);
  const focus=p.locator('#lead-nombre');await focus.scrollIntoViewIfNeeded();await p.keyboard.press('Tab');await focus.focus();await p.keyboard.press('Tab');await p.keyboard.press('Shift+Tab');
