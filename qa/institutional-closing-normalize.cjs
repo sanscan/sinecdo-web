@@ -18,4 +18,18 @@ function normalizeClosing(html) {
   for (const phrase of ["más de lo que está comunicando.","more than its communication suggests.","più di quanto riesca a comunicare."]) result=result.replace('<em>'+phrase+'</em>',phrase);
   return result;
 }
-module.exports={normalizeClosing,include,motif,icons};
+// The release adds one explicitly approved anchor to each localized footer.
+const creatorFooterLabels={es:'Creator Partners',en:'Creator Partners (in Spanish)',it:'Creator Partners (in spagnolo)'};
+function creatorFooterMatch(html,locale){
+  const label=creatorFooterLabels[locale];
+  if(!label)return null;
+  const anchor='<a href="/creator-partners/" hreflang="es-AR">'+label+'</a>';
+  const footers=html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)||[];
+  if(footers.length!==1||footers[0].split(anchor).length!==2||html.split(anchor).length!==2||html.split('href="/creator-partners/"').length!==2)return null;
+  return {anchor,footer:footers[0]};
+}
+function stripCreatorFooter(html,locale){
+  const match=creatorFooterMatch(html,locale);
+  return match?html.replace(match.footer,match.footer.replace(match.anchor,'')):html;
+}
+module.exports={normalizeClosing,stripCreatorFooter,creatorFooterMatch,include,motif,icons};
