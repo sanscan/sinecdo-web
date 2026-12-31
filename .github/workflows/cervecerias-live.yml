@@ -1,0 +1,63 @@
+name: Brewery pages - production check
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cervecerias/**'
+      - 'en/breweries/**'
+      - 'it/birrifici/**'
+      - '.github/workflows/cervecerias-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: brewery-live-qa
+  cancel-in-progress: true
+jobs:
+  published-files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare deployed pages, sitemap and assets to the release
+        shell: python
+        run: |
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from hashlib import sha256
+          import os, time
+          origin = 'https://sinecdo.com'
+          urls = ['/cervecerias/', '/en/breweries/', '/it/birrifici/']
+          paths = {path: Path(path[1:])/'index.html' for path in urls}
+          paths['/sitemap.xml'] = Path('sitemap.xml')
+          for folder in ('assets', 'fonts'):
+              for f in sorted((Path('cervecerias')/folder).iterdir()):
+                  if f.suffix in ('.woff2', '.webp', '.svg'):
+                      paths['/'+str(f)] = f
+          pending = dict(paths)
+          for attempt in range(10):
+              for route, local in list(pending.items()):
+                  try:
+                      url = origin + route + '?release=' + os.environ['GITHUB_SHA'][:12]
+                      req = Request(url, headers={'Cache-Control':'no-cache','User-Agent':'Sinecdo-Deployment-QA/1.0'})
+                      with urlopen(req, timeout=12) as response:
+                          assert response.status == 200 and response.url.split('?')[0] == origin + route
+                          observed = sha256(response.read()).hexdigest()
+                      if observed != sha256(local.read_bytes()).hexdigest():
+                          print('Pending',route)
+                          continue
+                      print('HTTP 200 MATCH',route,observed,flush=True)
+                      del pending[route]
+                  except Exception as error:
+                      print('Pending',route,str(error)[:110],flush=True)
+                      if route == urls[0]: break
+              if not pending: break
+              time.sleep(15)
+          if pending: raise SystemExit('Could not verify: '+', '.join(pending))
+          with urlopen(Request(origin+'/cervecerias',headers={'User-Agent':'Sinecdo-Deployment-QA/1.0'}),timeout=15) as response:
+              assert response.status == 200 and response.url.rstrip('/') == origin + '/cervecerias'
+              assert response.read() == paths[urls[0]].read_bytes()
+              print('HTTP 200 Spanish entry without slash', response.url)
+          print('Verified',len(paths),'files at',os.environ['GITHUB_SHA'])
