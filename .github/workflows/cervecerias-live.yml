@@ -1,8 +1,18 @@
 name: Brewery pages - production check
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'api/cervecerias.php'
+      - 'cervecerias/**'
+      - 'en/breweries/**'
+      - 'it/birrifici/**'
+      - 'qa/cervecerias-*'
+      - '.github/workflows/cervecerias-live.yml'
   push:
     branches: [main]
     paths:
+      - 'api/cervecerias.php'
       - 'cervecerias/**'
       - 'en/breweries/**'
       - 'it/birrifici/**'
@@ -11,10 +21,39 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: brewery-live-qa
+  group: brewery-live-qa-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  quote-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: Verify isolated PHP transport without sending mail
+        run: |
+          php -l api/cervecerias.php
+          python3 qa/cervecerias-mail.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the three languages with a mocked endpoint
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --silent --fail --retry 6 --retry-connrefused http://127.0.0.1:8765/cervecerias/ -o /dev/null
+          node qa/cervecerias-ui.cjs
   published-files:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -61,3 +100,13 @@ jobs:
               assert response.read() == paths[urls[0]].read_bytes()
               print('HTTP 200 Spanish entry without slash', response.url)
           print('Verified',len(paths),'files at',os.environ['GITHUB_SHA'])
+
+          from urllib.error import HTTPError
+          import json
+          try:
+              urlopen(Request(origin+'/api/cervecerias.php',headers={'Cache-Control':'no-cache'}),timeout=12)
+          except HTTPError as error:
+              assert error.code == 405 and json.loads(error.read()) == {'ok':False,'error':'method'}
+              print('Verified active PHP endpoint without submitting a form')
+          else:
+              raise SystemExit('Expected HTTP 405 from the POST-only form endpoint')

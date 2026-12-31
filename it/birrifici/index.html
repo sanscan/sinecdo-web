@@ -418,6 +418,42 @@ html:lang(it) .actions{gap:14px}.actions .btn{padding-inline:16px}}
 .qhead,.qbody,.qfoot,.chosen-item,.qrow,.chosen-item span{min-width:0}
 @media(max-width:920px){.bar .menu{margin-right:0}.bar .locale{margin-right:8px}}
 @media(max-width:380px){.bar .locale{margin-right:4px}}
+#quote-form{margin:0;scroll-padding:12px}
+#quote-form label{line-height:1.35}
+#quote-form input,#quote-form select,#quote-form textarea{line-height:1.4}
+#quote-form textarea{resize:vertical;min-height:84px}
+#quote-form input[type="date"]{min-height:48px}
+#quote-form small{font-size:.86rem;font-weight:400;color:var(--slate)}
+#quote-form #chosen:empty{margin:0}
+#quote-form .contact-title{margin-top:24px;padding-top:22px;border-top:1px solid var(--edge);font-size:1.55rem}
+.contact-title span{color:var(--teal)}
+#quote-form .qconsent{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;font-weight:400;line-height:1.45;cursor:pointer}
+.qconsent input{flex:none;accent-color:var(--teal);cursor:pointer;margin:2px 0 0;width:20px;height:20px;padding:0}
+.qconsent a,#quote-form .contact :is(a,button){color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#quote-form [aria-invalid="true"]{outline:2px solid #9c271b;outline-offset:2px}
+#preview{border-top:1px solid var(--edge);margin-top:22px}
+#preview summary{padding-block:14px 8px;margin:0}
+#note{margin:8px 0;border-radius:5px}
+#quote-form .contact{margin:0;display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
+#quote-form .contact :is(a,button){font-size:.93rem;font-weight:500;min-height:44px;display:flex;align-items:center}
+#manual-status,.recipient,#status{font-size:.875rem;color:var(--slate);overflow-wrap:anywhere}
+.qfoot{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;padding-block:16px max(16px,env(safe-area-inset-bottom))}
+#send{width:100%}
+#send:hover{background:var(--deep)}
+#send:disabled{cursor:default;transform:none}
+#status:empty{display:none}
+#status:not(:empty)+.recipient{display:none}
+#status[data-state="error"]{font-weight:600;color:#91291b}
+#status[data-state="sent"]{color:var(--teal);font-weight:600}
+#send:has(+[data-state="sent"]){background:var(--teal);color:white}
+#send:has(+[data-state="pending"]){cursor:progress}
+@media(max-width:460px){#quote-form .qrow{display:block}}
+@media(max-height:490px){
+ .qhead,.qfoot{padding-block:6px}
+ .qhead h2{font-size:1.65rem}
+ #send{padding-block:9px;min-height:44px}
+ .recipient{display:none}
+}
 </style></head><body>
 <a href="#productos" class="skip">Vai ai prodotti</a><header><div class="wrap bar"><a class="brand" href="/it/"><svg aria-label="Sinecdo" class="logo" width="236" height="66" viewBox="0 0 236 66" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_8_2)">
@@ -446,7 +482,7 @@ html:lang(it) .actions{gap:14px}.actions .btn{padding-inline:16px}}
 </clipPath>
 </defs>
 </svg>
-</a><nav id="menunav"><a href="#productos">Prodotti</a><a href="#taller">Laboratorio</a><a href="#experiencia">Esperienza</a><a href="#proceso">Come lavoriamo</a><a href="#campanas">Campagne</a></nav><details class="locale"><summary aria-label="Lingua · Italiano">IT</summary><div><a href="/cervecerias/" lang="es" hreflang="es">Español</a><a href="/en/breweries/" lang="en" hreflang="en">English</a><a href="/it/birrifici/" lang="it" hreflang="it" aria-current="page">Italiano</a></div></details><button class="quote" type="button" data-cart><svg aria-hidden="true" class="ico " width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-264 -482)">
+</a><nav id="menunav"><a href="#productos">Prodotti</a><a href="#taller">Laboratorio</a><a href="#experiencia">Esperienza</a><a href="#proceso">Come lavoriamo</a><a href="#campanas">Campagne</a></nav><details class="locale"><summary aria-label="Lingua · Italiano">IT</summary><div><a href="/cervecerias/" lang="es" hreflang="es">Español</a><a href="/en/breweries/" lang="en" hreflang="en">English</a><a href="/it/birrifici/" lang="it" hreflang="it" aria-current="page">Italiano</a></div></details><button class="quote" type="button" data-cart aria-haspopup="dialog" aria-controls="drawer"><svg aria-hidden="true" class="ico " width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-264 -482)">
 <path d="M275 499H277M283 499H285M275 504H277M283 504H285M275 508H277M271 485H289V511H271V485ZM275 489H285V494H275V489Z" stroke-width="2" stroke-linejoin="round" stroke="currentColor"/>
 <path d="M286 506H282V509H286V506Z" fill="var(--accent)"/>
 </g></svg><span>Preventivo</span> <b id="amount">0</b></button><button class="menu" type="button" aria-expanded="false" aria-label="Menu" aria-controls="menunav"><i></i><i></i></button></div><div class="reading"></div></header>
@@ -848,20 +884,39 @@ html:lang(it) .actions{gap:14px}.actions .btn{padding-inline:16px}}
 <path d="M385.5 1296.07H408.5V1312.75H394.987L388.95 1317.92V1312.75H385.5V1296.07Z" stroke-width="2" stroke="currentColor"/>
 <path d="M389.812 1301.54H404.187M389.812 1306.42H399.012" stroke-width="2" stroke="currentColor"/>
 <path d="M404.438 1305.02H401.638V1307.82H404.438V1305.02Z" fill="var(--accent)"/>
-</g></svg>Contatti commerciali</div><h2>Che cosa<br>ti serve<span>?</span></h2><p>Scegli uno o più prodotti o raccontaci cosa stai per lanciare.</p></div><button type="button" class="btn" data-cart>Richiedi un preventivo</button></div></section>
+</g></svg>Contatti commerciali</div><h2>Che cosa<br>ti serve<span>?</span></h2><p>Scegli uno o più prodotti o raccontaci cosa stai per lanciare.</p></div><button type="button" class="btn" data-cart aria-haspopup="dialog" aria-controls="drawer">Richiedi un preventivo</button></div></section>
 </main>
 <footer class="dark"><div class="wrap"><a href="#inicio" class="wordmark"><img alt="Sinecdo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjM2IiBoZWlnaHQ9IjY2IiB2aWV3Qm94PSIwIDAgMjM2IDY2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iU2luZWNkbyAvIFNvYnJlIGdyYWZpdG8iIGNsaXAtcGF0aD0idXJsKCNjbGlwMF84XzIpIj4KPGcgaWQ9IkNsaXAgcGF0aCBncm91cCI+CjxtYXNrIGlkPSJtYXNrMF84XzIiIHN0eWxlPSJtYXNrLXR5cGU6bHVtaW5hbmNlIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iMjM2IiBoZWlnaHQ9IjY2Ij4KPGcgaWQ9ImNsaXAwXzBfMSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0yMzUuNjkgMEgwVjY1LjQxNkgyMzUuNjlWMFoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPC9tYXNrPgo8ZyBtYXNrPSJ1cmwoI21hc2swXzhfMikiPgo8ZyBpZD0iU0lORUNETyAvIExvZ28gY2FuJiMxOTU7JiMxMzE7JiMxOTQ7JiMxNzk7bmljbyAmIzE5NTsmIzEzMDsmIzE5NDsmIzE4Mzsgc29icmUgY2xhcm8iPgo8ZyBpZD0iR3JvdXAiPgo8cGF0aCBpZD0iVmVjdG9yXzIiIGQ9Ik00OS44MDc5IDExLjc3NDRIMjguOTIwN0MxOS4yODA0IDExLjc3NDQgMTEuNTY4MSAxOS4yOTczIDExLjU2ODEgMjguNDU1NUMxMS41NjgxIDMyLjcwNzUgMTMuMTc0OSAzNS45NzgzIDE2LjA2NjkgMzguMjY3OUwyNC4xMDA1IDM3LjI4NjdWMzEuMDcyMUMyNC4xMDA1IDI3LjgwMTMgMjYuMzQ5OSAyNS44Mzg5IDI5Ljg4NDcgMjUuODM4OUgzOS41MjQ5QzQ1LjMwOTEgMjUuODM4OSA0OS44MDc5IDIwLjYwNTYgNDkuODA3OSAxNC43MTgxVjExLjc3NDRaIiBmaWxsPSIjNjNFNkQyIi8+CjxwYXRoIGlkPSJWZWN0b3JfMl8yIiBkPSJNNDQuNjY2NSAyOS43NjM3TDM2Ljk1NDQgMzAuNzQ0OVYzNy4yODY1QzM2Ljk1NDQgNDAuNTU3MyAzNC43MDQ5IDQyLjE5MjcgMzEuODEyOSA0Mi4xOTI3SDIxLjIwODVDMTUuMTAzIDQyLjE5MjcgMTAuOTI1NiA0Ny40MjYgMTAuOTI1NiA1My45Njc2VjU2LjI1NzJIMzQuNzA0OUM0My4wNTk4IDU2LjI1NzIgNDkuODA4IDQ5LjA2MTQgNDkuODA4IDQwLjIzMDJDNDkuODA4IDM1Ljk3ODIgNDcuODggMzIuMzgwMyA0NC42NjY1IDI5Ljc2MzdaIiBmaWxsPSIjNjNFNkQyIi8+CjwvZz4KPGcgaWQ9Ikdyb3VwXzIiPgo8cGF0aCBpZD0iVmVjdG9yXzMiIGQ9Ik04My45ODU1IDQ5LjUxNzFDOTAuMTc4MSA0OS41MTcxIDk0LjU5NjYgNDYuNDE4IDk0LjU5NjYgNDEuNjcyN0M5NC41OTY2IDM4LjI5NjUgOTIuNDE0MSAzNi4yMzA1IDg3Ljg4NDIgMzUuMzMxOEw4My41NzcgMzQuNDkyQzgxLjUxNDIgMzQuMDY3OCA4MC44Mjk0IDMzLjI5OTQgODAuODI5NCAzMi4yNjIxQzgwLjgyOTQgMzAuOTgxMyA4Mi4yNzMzIDMwLjEyODkgODQuMTIxNiAzMC4xMjg5Qzg2LjE4NDQgMzAuMTI4OSA4Ny40OTY0IDMxLjEzNjcgODcuOTU0MyAzMi43MTk5TDkzLjk2MTIgMzEuNzA3OEM5My4xMzIgMjcuNzYwNSA4OS42NjY1IDI1LjI5OTcgODQuMDE0MyAyNS4yOTk3Qzc3Ljk2NjIgMjUuMjk5NyA3NC4wNDY5IDI4LjA3MTMgNzQuMDQ2OSAzMi42ODYzQzc0LjA0NjkgMzYuMjQzMSA3Ni4yODI5IDM4LjUwNjUgODAuODAwNSAzOS40MDUxTDg0LjgwNjUgNDAuMjE5OEM4Ni43NjYxIDQwLjYyNzEgODcuNjkwMiA0MS4yOTQ4IDg3LjY5MDIgNDIuNDQ1NEM4Ny42OTAyIDQzLjcyNjIgODYuMzc0MiA0NC41ODI5IDg0LjIyMDYgNDQuNTgyOUM4MS43MzI5IDQ0LjU4MjkgODAuMzU5IDQzLjUyNDcgNzkuNzczMiA0MS40MjA4TDczLjQ2MSA0Mi40NjY1Qzc0LjI2NTUgNDYuOTA5MyA3OC4yMTc4IDQ5LjUxNzEgODMuOTg1NSA0OS41MTcxWk05OC40ODY3IDQ5LjA2NzdIMTA1LjI4MlYyNS41OTM3SDk4LjQ4NjdWNDkuMDY3N1pNMTAxLjg3OSAyMi43MTcyQzEwMy44NTggMjIuNzE3MiAxMDUuNDggMjEuMjAxMiAxMDUuNDggMTkuMzA3M0MxMDUuNDggMTcuNDIxOCAxMDMuODU4IDE1Ljg5NzUgMTAxLjg3OSAxNS44OTc1Qzk5LjkwMTggMTUuODk3NSA5OC4yODk1IDE3LjQyMTggOTguMjg5NSAxOS4zMDczQzk4LjI4OTUgMjEuMjAxMiA5OS45MDE4IDIyLjcxNzIgMTAxLjg3OSAyMi43MTcyWk0xMTcuMDQgMzUuNTk2M0MxMTcuMDQgMzIuNzE1NiAxMTguNzI3IDMxLjAyMzQgMTIxLjE5NSAzMS4wMjM0QzEyMy42NDUgMzEuMDIzNCAxMjUuMTE0IDMyLjY2NTIgMTI1LjExNCAzNS40MlY0OS4wNjc3SDEzMS45MDhWMzQuMTI2NkMxMzEuOTA4IDI4LjczODkgMTI4Ljc2MSAyNS4yOTk3IDEyMy45NTEgMjUuMjk5N0MxMjAuMjkxIDI1LjI5OTcgMTE3Ljk5NyAyNy4zMDcgMTE2Ljc0NyAzMC41Njk4TDExNi42NCAyNS41OTM3SDExMC4yNDVWNDkuMDY3N0gxMTcuMDRWMzUuNTk2M1pNMTQ3LjQ4MyA0OS41MTcxQzE1Mi45ODIgNDkuNTE3MSAxNTYuNzE3IDQ2Ljk1MTMgMTU3Ljg2MyA0Mi45NDUxTDE1MS43NyA0MS44NzQzQzE1MS4xNTkgNDMuNTQxNCAxNDkuNjI5IDQ0LjQzMTcgMTQ3LjU5OSA0NC40MzE3QzE0NC43MTggNDQuNDMxNyAxNDIuNzc1IDQyLjYzNDQgMTQyLjY0MyAzOS4wNTY2SDE1OC4yMDFWMzcuMjQyNUMxNTguMjAxIDI5LjM4NTcgMTUzLjQ5NCAyNS4yOTk3IDE0Ny4xOTkgMjUuMjk5N0MxNDAuMzQxIDI1LjI5OTcgMTM1Ljk0OCAzMC4xODc3IDEzNS45NDggMzcuNDMxNEMxMzUuOTQ4IDQ0LjkwNjIgMTQwLjMxNiA0OS41MTcxIDE0Ny40ODMgNDkuNTE3MVpNMTQyLjY4NSAzNC45MjAyQzE0Mi45NDUgMzIuMjExNyAxNDQuNTU4IDMwLjM4NTEgMTQ3LjI2IDMwLjM4NTFDMTQ5LjkxNyAzMC4zODUxIDE1MS40MjMgMzIuMDk0MiAxNTEuNzIgMzQuOTIwMkgxNDIuNjg1Wk0xNzIuNzA3IDQ5LjUxNzFDMTc4LjQ4MyA0OS41MTcxIDE4Mi40MzEgNDYuMzQ2NiAxODMuMjExIDQxLjIyMzVMMTc2LjkyMyA0MC4xNEMxNzYuNDY1IDQyLjY4MDYgMTc1LjAxMyA0NC4xNzEzIDE3Mi43ODEgNDQuMTcxM0MxNjkuODAzIDQ0LjE3MTMgMTY4LjE2OSA0MS40ODggMTY4LjE2OSAzNy4zODk1QzE2OC4xNjkgMzMuMjYxNiAxNjkuODAzIDMwLjY0NTQgMTcyLjc4MSAzMC42NDU0QzE3NS4wMTMgMzAuNjQ1NCAxNzYuNDE2IDMyLjA5NDIgMTc2Ljg5NCAzNC41NDI0TDE4My4xODIgMzMuNDI1M0MxODIuNDAyIDI4LjQzMjQgMTc4LjQyMSAyNS4yOTk3IDE3Mi43MDcgMjUuMjk5N0MxNjUuNTk1IDI1LjI5OTcgMTYxLjIzOCAzMC4xNzA4IDE2MS4yMzggMzcuNDIzMUMxNjEuMjM4IDQ0LjY0NTkgMTY1LjU5NSA0OS41MTcxIDE3Mi43MDcgNDkuNTE3MVpNMTk1LjU3NiA0OS40Mjg4QzE5OS4xODEgNDkuNDI4OCAyMDEuMTg2IDQ3LjMxMjQgMjAyLjA2OSA0NS4yODQySDIwMi4zNDFWNDkuMDY3N0gyMDkuMDMzVjE3Ljc4M0gyMDIuMjUxVjI5LjU5MTNIMjAyLjA2OUMyMDEuMjIgMjcuNTcxNSAxOTkuMzA1IDI1LjI5OTcgMTk1LjUyMiAyNS4yOTk3QzE5MC41NjYgMjUuMjk5NyAxODYuMjY4IDI5LjIxMzUgMTg2LjI2OCAzNy4zNjAxQzE4Ni4yNjggNDUuMjU5IDE5MC4zNjQgNDkuNDI4OCAxOTUuNTc2IDQ5LjQyODhaTTE5Ny44MDcgNDMuOTc4MUMxOTQuODQ5IDQzLjk3ODEgMTkzLjI1MiA0MS4yOTkgMTkzLjI1MiAzNy4zNTE3QzE5My4yNTIgMzMuNDEyNyAxOTQuODMzIDMwLjc1NDYgMTk3LjgwNyAzMC43NTQ2QzIwMC43MjQgMzAuNzU0NiAyMDIuMzk5IDMzLjMxNjEgMjAyLjM5OSAzNy4zNTE3QzIwMi4zOTkgNDEuMzUzNiAyMDAuNzA0IDQzLjk3ODEgMTk3LjgwNyA0My45NzgxWk0yMjQuNTU0IDQ5LjUxNzFDMjMxLjY0NiA0OS41MTcxIDIzNi4wMSA0NC42NDU5IDIzNi4wMSAzNy40MjMxQzIzNi4wMSAzMC4xNzA4IDIzMS42NDYgMjUuMjk5NyAyMjQuNTU0IDI1LjI5OTdDMjE3LjQ0MSAyNS4yOTk3IDIxMy4wODUgMzAuMTcwOCAyMTMuMDg1IDM3LjQyMzFDMjEzLjA4NSA0NC42NDU5IDIxNy40NDEgNDkuNTE3MSAyMjQuNTU0IDQ5LjUxNzFaTTIyNC41NTQgNDQuMTcxM0MyMjEuNTc2IDQ0LjE3MTMgMjIwLjAxNSA0MS4zNzA0IDIyMC4wMTUgMzcuMzg5NUMyMjAuMDE1IDMzLjM3MDcgMjIxLjU3NiAzMC42NDU0IDIyNC41NTQgMzAuNjQ1NEMyMjcuNTMyIDMwLjY0NTQgMjI5LjEgMzMuMzc5MSAyMjkuMSAzNy4zODk1QzIyOS4xIDQxLjM3MDQgMjI3LjUzMiA0NC4xNzEzIDIyNC41NTQgNDQuMTcxM1oiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjRjJGMEU5Ii8+CjwvZz4KPC9nPgo8L2c+CjwvZz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF84XzIiPgo8cmVjdCB3aWR0aD0iMjM1LjY5IiBoZWlnaHQ9IjY1LjQxNiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"></a><a href="mailto:merchandising@sinecdo.com">merchandising@sinecdo.com</a><a href="https://wa.me/5491160210528" rel="noreferrer" target="_blank">+54 9 11 6021 0528</a><a href="/privacy/it/">Privacy</a><a class="inline" href="#inicio">Torna su</a></div></footer>
 <dialog aria-labelledby="qt" id="drawer"><div class="qhead"><h2 id="qt">Preventivo<span>.</span></h2><button type="button" id="close" aria-label="Chiudi la richiesta"><svg viewBox="0 0 24 24" class="plus" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12H20M12 4V20"/></svg></button></div>
-<div class="qbody">
-<p>Scegli i prodotti, indica le quantità indicative e controlla il messaggio prima di inviarlo.</p>
+<form id="quote-form" class="qbody" method="post" action="/api/cervecerias.php" novalidate>
+<p>Scegli un prodotto o descrivi la tua idea. Puoi indicare quantità approssimative.</p>
 <label for="catalog">Aggiungi un prodotto o servizio</label><select id="catalog"><option value="">Scegli un’opzione</option></select>
 <div id="chosen"></div>
-<div class="qrow"><label>Marchio<input id="brand" maxlength="90" placeholder="Il tuo birrificio"></label><label>Località<input id="town" maxlength="100" placeholder="Dove consegniamo?"></label></div>
-<label>Data indicativa<input id="day" type="date"></label>
+<div class="qrow"><label>Marchio<input id="brand" autocomplete="organization" maxlength="90" placeholder="Il tuo birrificio"></label><label>Località<input id="town" autocomplete="address-level2" maxlength="100" placeholder="Dove consegniamo?"></label></div>
+<label>Data indicativa<input id="day" type="date" max="9999-12-31"></label>
 <label>Dettagli della richiesta<textarea id="details" maxlength="1600" rows="3" placeholder="Stili, colori, misure o un’idea da sviluppare"></textarea></label>
-<details id="preview" open><summary>Anteprima</summary><div id="note"></div></details>
-<p class="contact"><a href="https://wa.me/5491160210528" target="_blank" rel="noreferrer">Apri WhatsApp · +54 9 11 6021 0528</a><a href="mailto:merchandising@sinecdo.com?subject=Richiesta%20di%20preventivo%20per%20birrificio">Prepara email · merchandising@sinecdo.com</a></p></div>
-<div class="qfoot"><button class="btn" type="button" id="copy">Copia richiesta</button><button class="inline" type="button" id="save">Salva testo</button><div id="status" role="status">Scegli dove rivedere e inviare la tua richiesta.</div></div></dialog>
+
+<h3 class="contact-title">I tuoi dati<span>.</span></h3>
+<div class="qrow">
+<label>Nome *<input id="name" name="name" maxlength="100" autocomplete="name" required></label>
+<label>WhatsApp <small>(facoltativo)</small><input id="phone" name="phone" maxlength="40" type="tel" autocomplete="tel"></label>
+</div>
+<label>Email *<input id="email" name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+<div hidden><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+<label class="qconsent"><input type="checkbox" name="consent" id="consent" required><span>Ho letto <a href="/privacy/it/" target="_blank" rel="noopener noreferrer">l’informativa sulla privacy</a> e acconsento all’uso dei miei dati da parte di Sinecdo per rispondere a questa richiesta. *</span></label>
+<details id="preview"><summary>Anteprima della richiesta</summary><div id="note"></div></details>
+<div class="contact">
+<button type="button" id="copy">Copia</button>
+<button type="button" id="save">Salva testo</button>
+<a href="https://wa.me/5491160210528" target="_blank" rel="noopener noreferrer">Apri WhatsApp</a>
+</div>
+<div id="manual-status" role="status"></div>
+</form>
+<div class="qfoot">
+<button class="btn" type="submit" form="quote-form" id="send">Invia richiesta</button>
+<div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+<span class="recipient">merchandising@sinecdo.com</span>
+</div></dialog>
 <div id="notice" class="micro" role="status"></div>
 <script>(()=>{
 function mountGlass(root) {
@@ -1094,10 +1149,10 @@ function msg(){
  let arr=["Ciao Santi."+(brand?" Ti scrivo per conto di "+brand+'.':''),bag.size?"Vorrei un preventivo per questi prodotti e servizi.":"Vorrei un consiglio su quali prodotti scegliere per il mio birrificio."]
  bag.forEach((v,k)=>arr.push('• '+k+(v?' · '+v:'')))
  if(town)arr.push("Consegna a "+town+'.')
- if(day)arr.push("Data indicativa "+day.split('-').reverse().join('/')+'.')
+ if(day&&$('#day').validity.valid)arr.push("Data indicativa "+day.split('-').reverse().join('/')+'.')
  if(details)arr.push(details)
  arr.push("Grazie!");note.textContent=arr.join('\n')
- status.textContent="Scegli dove rivedere e inviare la tua richiesta."
+ updateSubmission()
 }
 function render(){
  amount.textContent=bag.size;chosen.replaceChildren()
@@ -1108,7 +1163,7 @@ function render(){
  let row=document.createElement('div'),label=document.createElement('span'),input=document.createElement('input'),remove=document.createElement('button')
  row.className='chosen-item';label.textContent=n;input.value=q;input.inputMode='numeric';input.placeholder="Qtà";input.maxLength=8;input.setAttribute('aria-label',"Quantità di "+n)
  listen(input,'input',()=>{input.value=input.value.replace(/\D/g,'').replace(/^0+/,'');bag.set(n,input.value);msg()})
- remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label',"Rimuovi "+n);listen(remove,'click',()=>{bag.delete(n);render();catalog.focus({preventScroll:true})});row.append(label,input,remove);chosen.append(row)
+ remove.type='button';remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label',"Rimuovi "+n);listen(remove,'click',()=>{bag.delete(n);render();catalog.focus({preventScroll:true})});row.append(label,input,remove);chosen.append(row)
  })
  msg()
 }
@@ -1118,8 +1173,8 @@ fields.forEach(k=>listen($('#'+k),'input',msg))
 listen(catalog,'change',()=>{if(catalog.value){bag.set(catalog.value,'');render();chosen.lastElementChild?.querySelector('input').focus()}})
 all('[data-cart]').forEach(b=>listen(b,'click',()=>{lastBtn=b;showMenu(false);drawer.showModal();$('.qbody').scrollTop=0}))
 listen($('#close'),'click',()=>drawer.close());listen(drawer,'close',()=>lastBtn?.focus({preventScroll:true}));listen(drawer,'click',e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()})
-listen($('#copy'),'click',async()=>{const value=note.textContent;let done=false;try{await navigator.clipboard.writeText(value);done=true}catch{}if(!done){$('#preview').open=true;const range=document.createRange();range.selectNodeContents(note);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);try{done=document.execCommand('copy')}catch{}if(!done)note.scrollIntoView({block:'nearest'})}status.textContent=done?"Richiesta copiata. Puoi incollarla su WhatsApp o in un’email.":"Testo selezionato. Scegli Copia richiesta o Salva testo."})
-listen($('#save'),'click',()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([note.textContent],{type:'text/plain;charset=UTF-8'}));link.download="Richiesta_Sinecdo.txt";drawer.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),4000);status.textContent="Testo pronto per il download. Nessuna richiesta inviata."})
+listen($('#copy'),'click',async()=>{const value=note.textContent;let done=false;try{await navigator.clipboard.writeText(value);done=true}catch{}if(!done){$('#preview').open=true;const range=document.createRange();range.selectNodeContents(note);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);try{done=document.execCommand('copy')}catch{}if(!done)note.scrollIntoView({block:'nearest'})}$('#manual-status').textContent=done?"Richiesta copiata. Puoi incollarla su WhatsApp o in un’email.":"Testo selezionato. Scegli Copia richiesta o Salva testo."})
+listen($('#save'),'click',()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([note.textContent],{type:'text/plain;charset=UTF-8'}));link.download="Richiesta_Sinecdo.txt";drawer.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),4000);$('#manual-status').textContent="Testo pronto per il download."})
 const locale = document.querySelector('.locale');
 const languages = locale.querySelectorAll('a');
 function updateLinks(){
@@ -1135,13 +1190,108 @@ document.addEventListener('keydown',event=>{
  if(event.key==='Escape' && locale.open){locale.open=false;locale.querySelector('summary').focus()}
 });
 locale.addEventListener('focusout',event=>{if(event.relatedTarget&&!locale.contains(event.relatedTarget))locale.open=false});
-for(const dest of document.querySelectorAll('.contact a')) {
- const base=dest.href;
- const refresh=()=>{dest.href=base+(base.startsWith('mailto:')?'&body=':'?text=')+encodeURIComponent(note.textContent)};
- dest.addEventListener('focus',refresh);
- dest.addEventListener('click',refresh);
- dest.addEventListener('contextmenu',refresh);
+const quoteForm = $('#quote-form'), send = $('#send'), consent = $('#consent')
+const messages = {"details":"Aggiungi un prodotto o descrivi cosa ti serve nei dettagli della richiesta.","name":"Inserisci il tuo nome.","email":"Inserisci un indirizzo email valido.","phone":"Verifica il numero WhatsApp. Usa le cifre e il prefisso internazionale.","day":"Verifica la data indicativa.","consent":"Conferma di aver letto l’informativa sulla privacy e di accettare l’uso dei tuoi dati.","sending":"Invio in corso…","sent":"Richiesta inviata","ref":"Riferimento","unsure":"Non è stato possibile confermare l’invio. Riprova o usa WhatsApp.","invalid":"Controlla i dati della richiesta e riprova.","too_many":"Troppi tentativi. Attendi qualche minuto o usa WhatsApp.","unavailable":"Invio non disponibile. Riprova più tardi o usa WhatsApp.","conflict":"Non è stato possibile confermare la richiesta. Contattaci su WhatsApp."}, sendLabel = send.textContent
+const valueOf = id => $('#'+id).value.trim()
+const whatsapp = $('.contact a'), whatsappBase = whatsapp.href
+// Keep contact fields out of the WhatsApp URL. Only the order preview is shared.
+for (const event of ['click','contextmenu','auxclick']) {
+ listen(whatsapp,event,()=>{whatsapp.href=whatsappBase+'?text='+encodeURIComponent(note.textContent)})
 }
+
+// Only retain request IDs and their matching drafts in memory on this page.
+const attempts = new Map()
+let pending = false
+function newRequestId(){
+ if (crypto.randomUUID) return crypto.randomUUID()
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+}
+function quoteData(){
+ return {
+  lang:"it", name:valueOf('name'), email:valueOf('email'), phone:valueOf('phone'),
+  brand:valueOf('brand'), town:valueOf('town'), day:valueOf('day'), details:valueOf('details'),
+  items:Array.from(bag,([product,qty])=>({id:names.indexOf(product),qty})),
+  website:valueOf('website')
+ }
+}
+function displayState(state, text=''){
+ status.dataset.state=state
+ status.textContent=text
+ send.disabled=state==='pending'||state==='sent'
+ send.textContent=state==='pending'?messages.sending:state==='sent'?messages.sent:sendLabel
+}
+function updateSubmission(){
+ if (pending) return
+ for(const invalid of all('[aria-invalid]',quoteForm)) invalid.removeAttribute('aria-invalid')
+ $('#manual-status').textContent=''
+ const previous=attempts.get(JSON.stringify(quoteData()))
+ if(previous?.reference) displayState('sent',messages.ref+' · '+previous.reference)
+ else displayState('ready')
+}
+function invalidField(data){
+ if (!data.day && $('#day').validity.badInput || !$('#day').validity.valid) return 'day'
+ if (!data.items.length && !data.details) return 'details'
+ if (!data.name) return 'name'
+ if (data.phone && (!/^[0-9+ .()#\/-]+$/.test(data.phone)||!/[0-9]/.test(data.phone))) return 'phone'
+ if (!$('#email').validity.valid||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)||data.email.includes('..')||/^\.|\.@/.test(data.email)) return 'email'
+ if(!consent.checked) return 'consent'
+}
+for(const id of ['name','phone','email','consent','website']) listen($('#'+id),'input',updateSubmission)
+listen(quoteForm,'keydown',e=>{
+ if(e.key==='Enter' && e.target.tagName==='INPUT' && !e.isComposing) e.preventDefault()
+})
+listen(quoteForm,'submit',async event=>{
+ event.preventDefault()
+ if(pending || !drawer.open) return
+ const data=quoteData(), key=JSON.stringify(data)
+ let attempt=attempts.get(key)
+ if(attempt?.reference){updateSubmission();return}
+ const invalid=invalidField(data)
+ if(invalid){
+  const field=$('#'+invalid)
+  field.setAttribute('aria-invalid','true')
+  displayState('error',messages[invalid])
+  field.focus({preventScroll:true})
+  field.scrollIntoView({block:'center',behavior:'instant'})
+  return
+ }
+ pending=true
+ quoteForm.inert=true
+ quoteForm.setAttribute('aria-busy','true')
+ adds.forEach(b=>b.disabled=true)
+ displayState('pending')
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),25000)
+ try {
+  if(!attempt){
+   attempt={id:newRequestId()}
+   attempts.set(key,attempt)
+  }
+  const response=await fetch(quoteForm.action,{
+   method:'POST',mode:'same-origin',credentials:'same-origin',redirect:'error',cache:'no-store',
+   signal:controller.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({...data,requestId:attempt.id,consent:true})
+  })
+  const result=await response.json()
+  if(response.ok&&result?.ok===true&&typeof result.reference==='string'&&result.reference.trim()){
+   attempt.reference=result.reference.trim()
+   consent.checked=false
+   displayState('sent',messages.ref+' · '+attempt.reference)
+  }else{
+   const error=result?.ok===false&&['invalid','too_many','unavailable','conflict'].includes(result.error)
+    ? result.error : 'unsure'
+   displayState('error',messages[error])
+  }
+ }catch{
+  displayState('error',messages.unsure)
+ }finally{
+  clearTimeout(timeout)
+  pending=false
+  quoteForm.inert=false
+  quoteForm.removeAttribute('aria-busy')
+  adds.forEach(b=>b.disabled=false)
+ }
+})
 
 render()
 })()
