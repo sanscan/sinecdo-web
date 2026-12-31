@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 670">
+ <defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="1" fill="#40555a" opacity=".24"/></pattern>
+ <linearGradient id="alloy" x1="0" y1="0" x2=".86" y2=".6"><stop stop-color="#ffffff"/><stop offset=".37" stop-color="#c3d2cd"/><stop offset=".71" stop-color="#fcfbf7"/><stop offset="1" stop-color="#b2c6c3"/></linearGradient></defs>
+ <path fill="#f2f0e9" d="M0 0H600V670H0Z"/><path fill="url(#g)" d="M0 0H600V670H0Z"/>
+ <g fill="none" stroke="#006761" stroke-width="2"><path d="M54 72h36M72 54v36M510 72h36M528 54v36M54 598h36M72 580v36M510 598h36M528 580v36"/></g>
+ <g transform="translate(340 390) rotate(-39) scale(1.25)" stroke="#243632" stroke-width="2.5" fill="none" stroke-linejoin="round">
+ <path d="M0 -268V190" stroke="#006761" opacity=".5" stroke-dasharray="8 9"/>
+ <circle cy="-200" r="60" stroke-width="10"/><circle cy="-200" r="60" stroke="#fff" stroke-width="4"/>
+ <path d="M-13 -131Q0 -147 13 -131L15 -114 A72 72 0 0 1 63 -9Q47 18 72 37 C104 61 84 137 34 143 Q0 151 -34 143 C-84 137 -104 61 -72 37 Q-47 18 -63 -9 A72 72 0 0 1 -15 -114Z M-59 74Q-58 49 -34 49H-17V62H17V49H34Q58 49 59 74Q60 114 22 119H-22Q-60 114 -59 74Z" fill-rule="evenodd" fill="#40555a" transform="translate(1 5)"/>
+ <path d="M-13 -131Q0 -147 13 -131L15 -114 A72 72 0 0 1 63 -9Q47 18 72 37 C104 61 84 137 34 143 Q0 151 -34 143 C-84 137 -104 61 -72 37 Q-47 18 -63 -9 A72 72 0 0 1 -15 -114Z M-59 74Q-58 49 -34 49H-17V62H17V49H34Q58 49 59 74Q60 114 22 119H-22Q-60 114 -59 74Z" fill-rule="evenodd" fill="url(#alloy)"/><circle cy="-43" r="55"/><circle cy="-43" r="49" fill="#243632"/>
+ <circle cy="-125" r="5.8"/><rect x="-6" y="-146" width="12" height="24" rx="6" fill="url(#alloy)"/>
+ <g stroke="#63e6d2" transform="translate(0 -43)" stroke-width="1.4"><path d="M-46 0H46 M0 -46V46" opacity=".6" stroke-dasharray="3 4"/><path d="M-8 0H8 M0 -8V8"/><circle r="22" stroke-dasharray="5 4"/></g>
+ </g></svg>
